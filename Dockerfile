@@ -2,7 +2,6 @@
 FROM swift:latest AS builder
 WORKDIR /app
 
-COPY .build .build
 COPY . .
 
 RUN swift build -c release
@@ -13,6 +12,6 @@ WORKDIR /app
 
 RUN apt update && apt install -y tini
 
-COPY --from=builder /app/.build/release/zmqtt2prom .
+COPY --from=builder /app/.build/release/zmqtt2prom /app/zmqtt2prom
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/app/zmqtt2prom"]
